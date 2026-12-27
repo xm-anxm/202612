@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>网页英文翻译</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="logo">文/A</div>
+    <h1>网页英文翻译</h1>
+  </header>
+
+  <button id="toggle" class="primary" type="button">翻译此页</button>
+  <div id="status" class="status">就绪</div>
+  <div class="lex-line">本地词库 <span id="lexStats">加载中…</span></div>
+
+  <details id="advanced" class="advanced">
+    <summary>更多设置</summary>
+    <div class="advanced-body">
+      <label class="row">
+        <span>翻译模式</span>
+        <select id="mode">
+          <option value="auto">本地词库优先 → 在线</option>
+          <option value="offline">仅本地词库（不联网）</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>在线服务</span>
+        <select id="provider">
+          <option value="mymemory">自动（百度优先 / 备用）</option>
+          <option value="baidu">百度翻译（开放平台）</option>
+          <option value="custom">自定义接口</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>目标语言</span>
+        <select id="targetLang">
+          <option value="zh-CN">简体中文</option>
+          <option value="zh-TW">繁体中文</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="autoTranslate" checked> 打开 / 刷新网页时自动翻译</label>
+      <label class="check"><input type="checkbox" id="translateAttributes" checked> 翻译提示文字（title/alt/placeholder）</label>
+
+      <div id="baiduBox" class="custom" hidden>
+        <div id="baiduInfHint" class="hint" hidden>凭证来自 baidu.inf（修改文件后需重新加载扩展）</div>
+        <label class="field">百度翻译 AppID
+          <input type="text" id="appId" placeholder="在 fanyi-api.baidu.com 获取">
+        </label>
+        <label class="field">百度翻译密钥（仅本地保存）
+          <input type="password" id="appSecret" placeholder="请输入密钥">
+        </label>
+      </div>
+
+      <div id="customBox" class="custom" hidden>
+        <label class="field">接口地址（POST JSON: {text, source, target}）
+          <input type="url" id="endpoint" placeholder="https://your-api.example.com/translate">
+        </label>
+        <label class="field">API Key（可选）
+          <input type="password" id="apiKey" placeholder="留空则不发送 Authorization">
+        </label>
+      </div>
+
+      <label class="field">不翻译的网站（逗号分隔域名）
+        <input type="text" id="blacklist" placeholder="github.com, docs.example.com">
+      </label>
+
+      <div class="actions">
+        <button id="clearCache" class="secondary" type="button">清空已学词条</button>
+        <button id="exportLex" class="secondary" type="button">导出词库</button>
+        <button id="importLex" class="secondary" type="button">导入词库</button>
+      </div>
+      <input id="importFile" type="file" accept="application/json" hidden>
+    </div>
+  </details>
+
+  <div id="message" class="message" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
